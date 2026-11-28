@@ -722,7 +722,9 @@ function resourcePage(r, events) {
     publisher: ORG_REF,
     ...(r.thumb ? { image: abs(r.thumb), thumbnailUrl: abs(r.thumb) } : {}),
     encoding: { "@type": "MediaObject", contentUrl: abs(r.file), encodingFormat: ext === "PDF" ? "application/pdf" : undefined },
-    ...(fromEvent ? { about: { "@type": "Event", name: fromEvent.title, url: abs(fromEvent.url) } } : {})
+    /* Points at the event page by address only. A typed Event here would make Google look for a
+       second, complete event on this page and flag it as invalid. */
+    ...(fromEvent ? { isBasedOn: abs(fromEvent.url) } : {})
   };
   return head({ title: r.title, description: r.description || r.title, url: r.url, image: r.thumb, imageAlt: r.thumb ? `First page of ${r.title}` : "", type: "article",
       jsonld: [jsonld, breadcrumbLd([["Resources", "/resources"], [r.title, r.url]])], noindex: !!r.draft })
