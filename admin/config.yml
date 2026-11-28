@@ -128,6 +128,17 @@ collections:
           - { name: item, label: What happens, widget: string }
       - { name: luma, label: Luma link, widget: string, hint: "The event page on luma.com, where people RSVP." }
       - { name: free, label: Free event, widget: boolean, default: true, required: false, hint: "Shown on the event page and told to Google." }
+      - { name: rsvpOpens, label: RSVPs opened, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: "The day the Luma page went live. Told to Google." }
+      - name: speakers
+        label: Speakers
+        label_singular: Speaker
+        widget: list
+        required: false
+        hint: "Optional. Without speakers, Google is told the hosts present."
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Role and company, widget: string, required: false, hint: "Like “Product lead, PwC”." }
+          - { name: url, label: LinkedIn or website, widget: string, required: false }
       - { name: image, label: Photo, widget: image, required: false, media_folder: /assets/posts, public_folder: /assets/posts, hint: "Optional. Shown on the event's page and in link previews." }
       - { name: imageAlt, label: Photo description, widget: string, required: false }
       - { name: recap, label: Recap, widget: markdown, required: false, hint: "Optional. After the event: what the room learned. Shows on the event's own page at /events/…" }

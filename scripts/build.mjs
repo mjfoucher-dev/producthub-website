@@ -243,7 +243,17 @@ function eventLd(e, resources = []) {
     location: { "@type": "Place", name: e.venue, address: { "@type": "PostalAddress", streetAddress: e.venue, addressLocality: "Victoria", addressRegion: "BC", addressCountry: "CA" } },
     image: [abs(e.image || "/assets/og-image.png")],
     organizer: { "@type": "Organization", name: SITE_NAME, url: SITE + "/" },
-    ...(e.free !== false ? { isAccessibleForFree: true, offers: { "@type": "Offer", url: e.luma, price: 0, priceCurrency: "CAD", availability: "https://schema.org/InStock" } } : { offers: { "@type": "Offer", url: e.luma } }),
+    /* Speakers from the event file; without any, the hosts (who run every gathering). */
+    performer: (e.speakers || []).length
+      ? e.speakers.map(p => ({ "@type": "Person", name: p.name, ...(p.title ? { jobTitle: p.title } : {}), ...(p.url ? { url: p.url, sameAs: [p.url] } : {}) }))
+      : FOUNDERS.map(f => ({ "@type": "Person", name: f.name, ...(f.linkedin ? { url: f.linkedin } : {}) })),
+    offers: {
+      "@type": "Offer", url: e.luma,
+      ...(e.free !== false ? { price: 0, priceCurrency: "CAD" } : {}),
+      availability: "https://schema.org/InStock",
+      ...(e.rsvpOpens ? { validFrom: toDate(e.rsvpOpens).toISOString() } : {})
+    },
+    ...(e.free !== false ? { isAccessibleForFree: true } : {}),
     ...(resources.length ? { subjectOf: resources.map(r => ({ "@type": "DigitalDocument", name: r.title, url: abs(r.url) })) } : {})
   };
 }
@@ -665,6 +675,7 @@ function eventPage(e, resources) {
           <li><b>When</b> ${esc(whenLong(s))}, ${esc(timeOf(s))}${e.end ? " to " + esc(timeOf(end)) : ""} (Pacific time)</li>
           <li><b>Where</b> ${esc(e.venue)}, Victoria, BC</li>
           ${e.free !== false ? `<li><b>Cost</b> Free.${ended ? "" : " RSVP on Luma so we can plan food and seats."}</li>` : ""}
+          ${(e.speakers || []).length ? `<li><b>Speakers</b> ${e.speakers.map(p => (p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}</li>` : ""}
           <li><b>Hosts</b> ${esc(FOUNDERS.map(f => f.name).join(" and ") || SITE_NAME)}</li>
         </ul>
         ${(e.agenda || []).length ? `<h2>Agenda</h2>

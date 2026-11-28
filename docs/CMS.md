@@ -26,7 +26,7 @@ Sending the newsletter email still happens in Kit. The editor only puts the issu
 |---|---|---|---|
 | Homepage text: hero, What we do and values, events section text, founders, Slack, newsletter box, footer tagline, Google and link-preview descriptions | `content/pages/home.yml` | Pages → Homepage | `index.html` (layout, with placeholders) + `scripts/site-render.mjs` |
 | Events on the homepage (cards, "Next gathering" box) | `content/events/*.yml`, one per event | Events | the events code in `index.html`'s `<script>`. The build runs the same code once so the cards are in the HTML for search engines, and the browser redraws them on load |
-| One page per event at /events/&lt;name&gt;, and the /events list | `content/events/*.yml` (adds optional photo, recap, related link, free) | Events | `eventPage()` and `eventsPage()` in `scripts/build.mjs` |
+| One page per event at /events/&lt;name&gt;, and the /events list | `content/events/*.yml` (adds optional photo, recap, related link, free, RSVPs opened, speakers) | Events | `eventPage()` and `eventsPage()` in `scripts/build.mjs` |
 | /about and its questions and answers | `content/pages/about.yml` | Pages → About page | `aboutPage()` in `scripts/build.mjs` |
 | Headings and intros of /newsletter, /blog, /events, /resources | `content/pages/archives.yml` | Pages → Newsletter, Blog, Events and Resources pages | `scripts/build.mjs` + `listHero()` in `site-render.mjs` |
 | Newsletter issues and blog posts | `content/posts/*.md` (file name = web address) | Newsletter, Blog | `scripts/build.mjs` + `scripts/posts.css` |
