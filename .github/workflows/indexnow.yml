@@ -1,18 +1,23 @@
-# After Vercel finishes a production deploy, tell Bing and other IndexNow search engines
-# which pages changed. See scripts/indexnow.mjs.
+# After a push to main, wait for Vercel to finish the production deploy, then tell Bing and the
+# other IndexNow search engines which pages changed. See scripts/indexnow.mjs.
+# (Vercel's deployment_status event never reached Actions for this repo, so instead we wait
+# until the live site serves this commit's sitemap.)
 name: IndexNow
 
 on:
-  deployment_status:
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   ping:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node scripts/indexnow.mjs
+          cache: npm
+      - run: npm ci
+      - run: node scripts/indexnow.mjs --wait
