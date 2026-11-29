@@ -7,7 +7,6 @@ image: /assets/posts/evans-ai-questions/slide-44-tool-builders.jpg
 imageAlt: "Slide from Benedict Evans's AI Questions deck titled 'Most people aren't tool-builders'"
 author: Michael Foucher
 tags: [ai, product-management]
-draft: true
 ---
 
 Twice a year, Benedict Evans publishes a big presentation on where tech is heading. The November 2026 edition is called [AI Questions](https://www.ben-evans.com/presentations). It runs to 86 slides of charts, quotes and, true to the title, a lot of questions. He presented it at Slush in Helsinki, and the deck and the video are both free on his site. It's worth the hour.
