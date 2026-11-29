@@ -30,7 +30,7 @@ For product people, that cuts two ways. If you're building AI features, your use
 
 This is the slide we keep coming back to. Builders tend to assume everyone wants to build their own tools. Most people don't think that way, don't have those use cases, or don't have permission. And the real work, Evans says, is reinventing how everything works, not writing the code.
 
-AI has made code much faster and cheaper to write, and developers feel that first. But code was rarely what slowed a product down. Working out what to build, for whom, and getting an organisation to change how it works still takes as long as it ever did. If anything, the bottleneck has moved closer to the work product managers do.
+AI has made code much faster and cheaper to write, and developers feel that first. But code was rarely what slowed a product down. Working out what to build, for whom, and getting an organization to change how it works still takes as long as it ever did. If anything, the bottleneck has moved closer to the work product managers do.
 
 He backs this up with history. Rolling out spreadsheets in the 1980s didn't rebuild anyone's finance team, and rolling out Netscape in the 1990s didn't rebuild anyone's business around the internet. Giving everyone a chat assistant in the 2020s won't do it either. Spreading a tool around is not the same as changing how the work gets done.
 
@@ -44,15 +44,15 @@ His best example is the barcode. Grocery barcodes arrived in 1974 to speed up ch
 
 That makes a good prompt for your next roadmap review. For each AI feature, are you automating the old task, or asking what becomes possible once the task is nearly free?
 
-One note for developers in the same section: reported security vulnerabilities at large tech companies climbed steeply through 2026. Faster and cheaper code can also mean faster and cheaper bugs.
+A note for developers from the same part of the deck: reported security vulnerabilities at large tech companies climbed steeply through 2026. Faster and cheaper code can also mean faster and cheaper bugs.
 
 ## Ask better questions
 
 ![Slide titled 'What are the new questions?', four circles from 'Does the AI like our brand?' to 'Does this change the whole shape of the curve?'](/assets/posts/evans-ai-questions/slide-71-new-questions.jpg "Slide 71 from AI Questions by Benedict Evans, November 2026.")
 
-Several slides walk from an automation question to a much bigger one. "Automate my daily data entry" turns into "why is our churn changing?" "Find this product at the best price" turns into "look at what I like and suggest something I'd want." In each line, the first question is automation. The last one is a product nobody has built yet. His advice: don't ask how the new thing does the old things.
+A few slides start with a simple automation question and end with a much bigger one. "Automate my daily data entry" grows into "who should I call today?" and then "why is our churn changing?" "Find this product at the best price" grows into "look at what I like and suggest something I'd want." The first question is automation. The last one is a product nobody has built yet. Evans's advice is to stop asking how the new thing does the old things.
 
-One line from the deck is now on the whiteboard in our heads:
+One line from the deck has stuck with us:
 
 > A computer should never ask you a question if it can work out the answer.
 >
@@ -68,15 +68,15 @@ AI agents that shop, book and compare on a person's behalf are just starting. Fo
 
 ![Slide titled 'A provisional thesis': models look like commodities, models need product on top for broad adoption, and power moves up the stack](/assets/posts/evans-ai-questions/slide-36-provisional-thesis.jpg "Slide 36 from AI Questions by Benedict Evans, November 2026.")
 
-There's good news here too. Evans's working thesis is that AI models are starting to look like commodities, that they need products built on top before most people will use them, and that the labs can't build all of those themselves. If that holds, there will be many models, many apps and many price points, and the value moves up the stack to whoever builds the product. That's where product managers and developers live.
+There's good news here too. Evans's working thesis is that AI models are starting to look like commodities, that they need products built on top before most people will use them, and that the labs can't build all of those themselves. If that holds, there will be many models, many apps and many price points, and the value moves up the stack to whoever builds the product. That's where product managers and developers already work.
 
 ## Who invents the new questions?
 
-Near the end, Evans asks the question we think matters most for this community: who invents the new questions? Can the model do it well enough? Who's the right company to build it? Are you automating the old thing or inventing something new? And since most people aren't tool-builders, someone has to do that inventing for them.
+Near the end, Evans asks the question we think matters most for a room like ours: who invents the new questions? Can the model do it well enough? Who's the right company to build it? Are you automating the old thing or inventing something new? And since most people aren't tool-builders, someone has to do that inventing for them.
 
 That sounds a lot like the job description of a product manager.
 
-He closes by saying every AI question has one of two answers: nobody knows yet, or look at what happened the last time everything changed. That's how we want to talk about AI at ProductHub Victoria. Fewer predictions, more comparing notes on what's actually working.
+He closes by saying every AI question has one of two answers: nobody knows yet, or look at what happened the last time everything changed. That's how we want to talk about AI at ProductHub Victoria. Fewer predictions, more comparing notes on what's actually working, messy parts included.
 
 ## Three questions for the room
 
