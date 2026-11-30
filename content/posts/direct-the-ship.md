@@ -7,7 +7,6 @@ image: /assets/posts/lenny-sherif-mansour/og-direct-the-ship.png
 imageAlt: "Quote card: 'Throughput's not our problem. Direction is our problem.' Sherif Mansour on Lenny's Podcast, commentary by Michael Foucher"
 author: Michael Foucher
 tags: [product-management, ai, careers]
-draft: true
 ---
 
 *This is my commentary on someone else's conversation. All of the ideas below belong to Sherif Mansour and Lenny Rachitsky, from [a recent episode of Lenny's Podcast](https://www.youtube.com/watch?v=hRtmV1mCBSE). Every quote links to the exact moment in the video, and the clips play from Lenny's YouTube channel. Please go listen to the whole thing.*
