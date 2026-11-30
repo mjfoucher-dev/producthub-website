@@ -97,8 +97,37 @@ marked.use({
   }
 });
 
+/* A YouTube link on a line of its own becomes an embedded video clip. The link text is the caption.
+   t= (or start=) picks where the clip starts and end= where it stops, both in seconds:
+     [Sherif on direction vs. throughput](https://www.youtube.com/watch?v=hRtmV1mCBSE&t=1422s&end=1565)
+   The video plays from YouTube (privacy-enhanced mode); nothing is copied to our site. */
+const ytSeconds = v => {
+  if (!v) return 0;
+  if (/^\d+s?$/.test(v)) return parseInt(v, 10);
+  const m = v.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+  return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+};
+function youtubeEmbed(href, caption) {
+  let u;
+  try { u = new URL(href.replace(/&amp;/g, "&")); } catch { return null; }
+  const host = u.hostname.replace(/^www\.|^m\./, "");
+  const id = host === "youtu.be" ? u.pathname.slice(1) : host === "youtube.com" && u.pathname === "/watch" ? u.searchParams.get("v") : null;
+  if (!id || !/^[\w-]{6,20}$/.test(id)) return null;
+  const start = ytSeconds(u.searchParams.get("t") || u.searchParams.get("start"));
+  const end = ytSeconds(u.searchParams.get("end"));
+  const q = new URLSearchParams({ rel: "0" });
+  if (start) q.set("start", start);
+  if (end > start) q.set("end", end);
+  const clock = s => (s >= 3600 ? Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") : Math.floor(s / 60)) + ":" + String(s % 60).padStart(2, "0");
+  const span = start || end > start ? ` · ${clock(start)}${end > start ? "–" + clock(end) : ""}` : "";
+  const watch = `https://www.youtube.com/watch?v=${id}${start ? "&amp;t=" + start + "s" : ""}`;
+  return `<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?${q.toString().replace(/&/g, "&amp;")}" title="${caption.replace(/<[^>]+>/g, "")}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+    + `<figcaption>${caption}${span} · <a href="${watch}" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption></figure>`;
+}
+
 function renderBody(md) {
   let html = marked.parse(md);
+  html = html.replace(/<p>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<\/p>/g, (all, href, text) => youtubeEmbed(href, text) || all);
   html = html.replace(/<p>\s*(<figure>[\s\S]*?<\/figure>)\s*<\/p>/g, "$1");
   /* A last line starting with an em dash inside a quote is its attribution. The web editor writes it
      as a line break inside the quote's last paragraph, so split that line off first. */

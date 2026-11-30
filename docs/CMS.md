@@ -18,6 +18,8 @@ Nothing reaches producthub.info until someone clicks Publish.
 
 Text tips: `**bold**`, `*italic*` and `[link text](https://…)` work in most text boxes. In the homepage headline, `*words*` turn coral. To credit a quote in a post, press Shift+Enter at the end of the quote and start the new line with an em dash (—).
 
+Video clips in posts: put a YouTube link on a line of its own, like `[Caption for the clip](https://www.youtube.com/watch?v=VIDEO_ID&t=1422s&end=1565)`. On the site it becomes an embedded player with the link text as its caption. `t=` is where the clip starts and `end=` where it stops, both in seconds (`t=` also takes `23m42s`). The video plays from YouTube's privacy-enhanced player; nothing is copied to our site. The editor's preview shows it as a plain link; the Vercel preview shows the player. A YouTube link inside a sentence stays a normal link, which is how timestamp links in quote credits work. Code: `youtubeEmbed()` in `scripts/build.mjs`, styles under `figure.video` in `scripts/posts.css`.
+
 Sending the newsletter email still happens in Kit. The editor only puts the issue on the website.
 
 ## Where each piece of the site lives
