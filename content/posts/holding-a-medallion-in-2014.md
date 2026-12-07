@@ -5,7 +5,6 @@ date: 2026-12-07
 description: "LSRX argues software is following New York taxis: code volume explodes while the old scarcity that protected routine programming work collapses. What it means for product people and developers in Victoria — and how to end up on the right arm of the K."
 author: Michael Foucher
 tags: [ai, careers, product-management]
-draft: true
 ---
 
 *This is my commentary on someone else's article. All of the ideas, data and quotes below belong to [LSRX](https://lsrx.net/blog/the-uberization-of-software), a product studio, from their November 2026 post ["The Uberization of Software"](https://lsrx.net/blog/the-uberization-of-software). It's a 19-minute read and worth all of it — the footnotes alone are a reading list. Please go read the whole thing there first.*
