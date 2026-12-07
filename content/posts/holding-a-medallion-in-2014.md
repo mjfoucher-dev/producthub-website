@@ -81,7 +81,7 @@ A few practical moves, through a Victoria lens:
 
 > For early-career engineers entering the market right now, the path upward has narrowed sharply: getting paid to learn syntax on the job is disappearing, which means climbing into systems thinking, product judgment, debugging, and ownership has to start on day one.
 
-That doesn't mean every junior needs a StrongDM digital twin. It means deliberately seeking the reps that used to be accidental: read the production incident, trace the failure, sit in the customer call, write the spec and the test scenarios, own something small end to end. Those reps are now the job, not the reward for surviving the job.
+That doesn't mean every junior needs a StrongDM digital twin. It means deliberately finding the kinds of experience that used to come automatically early in a career: reading a production incident, tracing a failure, sitting in on a customer call, writing the spec and test scenarios, or owning something small end-to-end. AI is removing many of the routine tasks that once taught those lessons, so building judgment is now part of the job from day one—not something that arrives after years of ticket work.
 
 **Fill context, because direction is the scarce input.** This is the same lesson as Sherif Mansour's *direct the ship, don't row it*: when building gets cheap, agreement on what to build and whether it's good becomes the constraint. [Everyone in the room when it ships](/#what-we-do) — PMs, designers, engineers, testers — is how a small team gets that context in the room instead of in one person's head.
 
