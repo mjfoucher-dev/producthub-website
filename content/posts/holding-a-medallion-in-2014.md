@@ -48,6 +48,8 @@ Now look at the labour market underneath the boom. U.S. software development pos
 
 Code volume at an all-time high. Entry-level and commodity implementation demand shrinking. Experienced, high-judgment builders holding ground. A textbook K.
 
+![Slope chart of U.S. software developer headcount by age group, indexed to November 2022 at 100. By June 2026 ages 41 to 49 reach 120, ages 35 to 40 reach 114, ages 50 plus and 31 to 34 reach about 109, ages 26 to 30 reach 98, and ages 22 to 25 fall to 81](/assets/posts/medallion-k/software-k-split.svg "The K-split: every age group starts at 100 in November 2022, then fans out by June 2026. Chart by ProductHub Victoria from Stanford Digital Economy Lab data via LSRX.")
+
 LSRX's most quotable extreme example is StrongDM's "software factory," where the house rules are *"Code must not be written by humans"* and *"Code must not be reviewed by humans"* — engineers write specifications and a simulated "Digital Twin Universe" of backends instead, and CTO Justin McCarthy frames it like this:
 
 > If you haven't spent at least $1,000 on tokens today per human engineer, your software factory has room for improvement.

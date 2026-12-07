@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="Slope chart of US software developer headcount by age group indexed to November 2022 equals 100. By June 2026 ages 41 to 49 reach 120, ages 35 to 40 reach 114, ages 50 plus and 31 to 34 reach about 109, ages 26 to 30 reach 98, and ages 22 to 25 fall to 81, a 39-point spread.">
+<title>The K-split in software jobs</title>
+<desc>Every age cohort starts at 100 in November 2022. By June 2026, older and more experienced cohorts are above 109 to 120, while ages 22 to 25 have fallen to 81. Endpoints only; monthly path not shown.</desc>
+<defs>
+<linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#1B6CA8"/><stop offset="1" stop-color="#5FD1C6"/>
+</linearGradient>
+</defs>
+<rect width="960" height="560" fill="#0B1F3A"/>
+<rect x="40" y="36" width="10" height="10" fill="#FF7A59"/>
+<text x="62" y="47" font-family="Poppins, Arial, sans-serif" font-size="15" font-weight="500" letter-spacing="3" fill="#BEC7D4">SOFTWARE DEVELOPERS BY AGE</text>
+<text x="40" y="84" font-family="Poppins, Arial, sans-serif" font-size="31" font-weight="700" fill="#FFFFFF">The K-split in software jobs</text>
+<text x="40" y="110" font-family="Poppins, Arial, sans-serif" font-size="16" fill="#A9B6C6">U.S. headcount indexed Nov 2022 = 100 · 39-point spread by Jun 2026</text>
+<g stroke-linecap="round">
+<line x1="190" y1="416" x2="650" y2="416" stroke="#BFF5EC" stroke-opacity="0.14"/>
+<line x1="190" y1="348" x2="650" y2="348" stroke="#BFF5EC" stroke-opacity="0.14"/>
+<line x1="190" y1="280" x2="650" y2="280" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 6"/>
+<line x1="190" y1="212" x2="650" y2="212" stroke="#BFF5EC" stroke-opacity="0.14"/>
+<line x1="190" y1="144" x2="650" y2="144" stroke="#BFF5EC" stroke-opacity="0.14"/>
+</g>
+<g font-family="Poppins, Arial, sans-serif" font-size="15" fill="#A9B6C6" text-anchor="end">
+<text x="172" y="421">80</text>
+<text x="172" y="353">90</text>
+<text x="172" y="285">100</text>
+<text x="172" y="217">110</text>
+<text x="172" y="149">120</text>
+</g>
+<g stroke-linecap="round" fill="none">
+<line x1="190" y1="280" x2="650" y2="218.8" stroke="#BFF5EC" stroke-width="3" stroke-dasharray="7 6"/>
+<line x1="190" y1="280" x2="650" y2="218.8" stroke="#BFF5EC" stroke-width="3"/>
+<line x1="190" y1="280" x2="650" y2="295" stroke="#BEC7D4" stroke-width="3"/>
+<line x1="190" y1="280" x2="650" y2="182.1" stroke="#5FD1C6" stroke-width="3.5"/>
+<line x1="190" y1="280" x2="650" y2="142.6" stroke="#5FD1C6" stroke-width="4"/>
+<line x1="190" y1="280" x2="650" y2="407.2" stroke="#FF7A59" stroke-width="4.5"/>
+</g>
+<line x1="650" y1="218.8" x2="668" y2="208" stroke="#BFF5EC" stroke-width="1.5"/>
+<line x1="650" y1="218.8" x2="668" y2="238" stroke="#BFF5EC" stroke-width="1.5"/>
+<circle cx="190" cy="280" r="7" fill="#FFFFFF"/>
+<circle cx="650" cy="142.6" r="7" fill="#5FD1C6" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="650" cy="182.1" r="7" fill="#5FD1C6" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="650" cy="218.8" r="7" fill="#BFF5EC" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="650" cy="295" r="7" fill="#BEC7D4" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="650" cy="407.2" r="7" fill="#FF7A59" stroke="#0B1F3A" stroke-width="2"/>
+<g font-family="Poppins, Arial, sans-serif" font-size="19" fill="#FFFFFF">
+<text x="672" y="149" font-weight="700">41–49 · 120 (+20%)</text>
+<text x="672" y="189" font-weight="600">35–40 · 114 (+14%)</text>
+<text x="672" y="212" font-weight="600">50+ · ~109 (+9%)</text>
+<text x="672" y="242" font-weight="600">31–34 · ~109 (+9%)</text>
+<text x="672" y="302" font-weight="600">26–30 · 98 (−2%)</text>
+<text x="672" y="414" font-weight="700" fill="#FF7A59">22–25 · 81 (−19%)</text>
+</g>
+<g font-family="Poppins, Arial, sans-serif" font-size="16" font-weight="500" fill="#EEF3F8" text-anchor="middle">
+<text x="190" y="478">Nov 2022</text>
+<text x="650" y="478">Jun 2026</text>
+</g>
+<text x="40" y="514" font-family="Poppins, Arial, sans-serif" font-size="13" fill="#8A99AD">Source: Stanford Digital Economy Lab (ADP payroll data), via LSRX. Endpoints only —</text>
+<text x="40" y="534" font-family="Poppins, Arial, sans-serif" font-size="13" fill="#8A99AD">the monthly path between Nov 2022 and Jun 2026 is not shown. All cohorts = 100 at left.</text>
+<rect x="0" y="557" width="960" height="3" fill="url(#grad)"/>
+</svg>
