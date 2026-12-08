@@ -1,5 +1,5 @@
 ---
-title: "Ten thousand private AI accounts: Ethan Mollick's Organizational AI Gap, read by product people"
+title: "Everyone's faster, the team isn't: Ethan Mollick's Organizational AI Gap, read by product people"
 type: blog
 date: 2026-12-08
 description: "Ethan Mollick argues that small teams are getting dramatically faster with AI while their companies stand still, because today's AI is built for one person at a time. What his four kinds of multiplayer AI mean for product teams in Victoria."
