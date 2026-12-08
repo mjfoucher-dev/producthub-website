@@ -3,6 +3,8 @@ title: "Single-player AI in a multiplayer job: Ethan Mollick's Organizational AI
 type: blog
 date: 2026-12-08
 description: "Ethan Mollick argues that small teams are getting dramatically faster with AI while their companies stand still, because today's AI is built for one person at a time. What his four kinds of multiplayer AI mean for product teams in Victoria."
+image: /assets/posts/mollick-organizational-ai-gap/og-single-player-ai.png
+imageAlt: "Quote card: 'The agents are getting better at working without us faster than they are getting better at working with us.' Ethan Mollick, One Useful Thing, commentary by Michael Foucher"
 author: Michael Foucher
 tags: [ai, product-management]
 draft: true
