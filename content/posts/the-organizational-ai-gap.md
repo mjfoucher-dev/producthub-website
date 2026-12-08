@@ -7,7 +7,6 @@ image: /assets/posts/mollick-organizational-ai-gap/og-single-player-ai.png
 imageAlt: "Quote card: 'The agents are getting better at working without us faster than they are getting better at working with us.' Ethan Mollick, One Useful Thing, commentary by Michael Foucher"
 author: Michael Foucher
 tags: [ai, product-management]
-draft: true
 ---
 
 *This is my commentary on someone else's article. All of the ideas, examples and quotes below belong to [Ethan Mollick](https://www.oneusefulthing.org/), from his November 2026 post ["The Organizational AI Gap"](https://www.oneusefulthing.org/p/the-organizational-ai-gap) on One Useful Thing. Please go read the whole thing there first.*
