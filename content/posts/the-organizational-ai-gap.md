@@ -32,6 +32,8 @@ For product people, this should sound familiar. We've always been the ones carry
 
 Mollick and Lilach Mollick propose a simple 2x2. One axis asks whether the organization treats AI as an *entity* that joins the work or a *tool* that people work through. The other asks whether the change is *sustaining*, keeping today's structure, or *disruptive*, changing it deeply. That gives four quadrants:
 
+![Two-by-two chart titled Four kinds of multiplayer AI: AI as a Teammate, Skills and Expertise, Dark and Twilight Factories, and Organizational Operating System, split by sustaining versus disruptive and AI as an entity versus a tool](/assets/posts/mollick-organizational-ai-gap/four-kinds-of-multiplayer-ai.svg "From “The Organizational AI Gap” by Ethan Mollick, One Useful Thing, November 2026.")
+
 - **AI as a Teammate:** an AI that sits in the team's channel and anyone can ask for help.
 - **Skills and Expertise:** shared, written instructions that everyone's AI uses, so the team's know-how travels with the tool.
 - **Dark and Twilight Factories:** whole blocks of work handed to teams of agents, with humans pulled in for approvals and judgement (the "twilight" part).
@@ -49,6 +51,8 @@ That's funny, and it's also the whole problem. AI is good at what one person ask
 >
 > — Ethan Mollick, [The Organizational AI Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap)
 
+![Table titled AI teammates are jagged, scoring ten AI models on eight kinds of teamwork, with high scores for reporting misconduct and low scores for handling conflict](/assets/posts/mollick-organizational-ai-gap/ai-teammates-are-jagged.jpg "Mollick charts a November 2026 study scoring AI models as teammates. Every model is strong at reporting problems and weak at handling conflict. From “The Organizational AI Gap” by Ethan Mollick, One Useful Thing, November 2026.")
+
 Done well, he says, it becomes what researchers call the team's *transactive memory system*: the shared sense of who knows what.
 
 I like that framing because it's a product question, not a technology one. What's the job? Who is the user? What does it mean for this thing to behave well? We ask those questions about every feature we ship. We mostly haven't asked them about the AI we drop into our own Slack.
@@ -60,6 +64,8 @@ The second quadrant is less flashy and more useful: skills, meaning written inst
 Mollick's warning is that a skills library is an organizational problem before it's a technical one. Skills need owners. They need testing. He cites research showing that when a few good skills are buried among useless ones, the AI struggles to find the right one. He describes one large company with thousands of uncurated skills, and another with an AI council that meets a few times a quarter to approve each one. Neither sounds great.
 
 His answer borrows from his Leadership, Lab and Crowd framework: the people doing the work know which skills are worth writing, a small group tests and maintains them, and leadership decides what the library is for. Miss one and it falls apart.
+
+![Illustrated example of a skill for writing a client proposal, with sections for when to use it, the owner, how we do it here, when to bring in a person, and what good looks like](/assets/posts/mollick-organizational-ai-gap/example-of-a-skill.jpg "Mollick's illustrative skill for writing a client proposal; he notes it is not a real company's skill. From “The Organizational AI Gap” by Ethan Mollick, One Useful Thing, November 2026.")
 
 If you've ever tried to keep a team wiki alive, you already know this. The difference now is that the wiki doesn't just sit there. It shapes what everyone's AI produces.
 
@@ -76,6 +82,8 @@ Automation means one person, or one executive, with agents, and nobody else has 
 > And I suspect a lot of that cutting will be regretted.
 >
 > — Ethan Mollick, [The Organizational AI Gap](https://www.oneusefulthing.org/p/the-organizational-ai-gap)
+
+![Bar chart titled Most of the value from AI came from doing more, not from cutting costs: 55 percent more output, 19 percent costs cut, 19 percent no value, 7 percent kept by employees](/assets/posts/mollick-organizational-ai-gap/value-from-doing-more.jpg "Mollick charts Anthropic's interviews at 58 companies: more output came up far more often than cost cuts. From “The Organizational AI Gap” by Ethan Mollick, One Useful Thing, November 2026.")
 
 He also points out something product people should hold onto: if your company's AI gives the same answers as everyone else's, it isn't an advantage. The edge comes from the context only your team has.
 
@@ -104,6 +112,6 @@ We'll bring these to our next gathering — [Before & After AI, January 14](/eve
 - ["The Organizational AI Gap," Ethan Mollick, One Useful Thing, November 2026](https://www.oneusefulthing.org/p/the-organizational-ai-gap), with the 2x2, the studies he cites and much more than I've covered here.
 - Ethan Mollick's newsletter, [One Useful Thing](https://www.oneusefulthing.org/).
 
-All ideas, examples and quotes belong to Ethan Mollick and the researchers he cites. ProductHub Victoria isn't affiliated with him or with One Useful Thing.
+All ideas, examples, quotes and diagrams belong to Ethan Mollick and the researchers he cites. The diagrams are reproduced from his post with credit, each with its original source line. ProductHub Victoria isn't affiliated with him or with One Useful Thing.
 
 If you want to argue about any of this in person, [join the Slack](/#slack) or [subscribe to the newsletter](/newsletter).
