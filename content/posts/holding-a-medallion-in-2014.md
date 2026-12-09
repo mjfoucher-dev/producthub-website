@@ -3,8 +3,8 @@ title: "Holding a medallion in 2014: the uberization of software, read by produc
 type: blog
 date: 2026-12-07
 description: "LSRX argues software is following New York taxis: code volume explodes while the old scarcity that protected routine programming work collapses. What it means for product people and developers in Victoria — and how to end up on the right arm of the K."
-image: /assets/posts/medallion-k/og-holding-a-medallion.png
-imageAlt: "Quote card: '…climbing into systems thinking, product judgment, debugging, and ownership has to start on day one.' LSRX, The Uberization of Software, commentary by Michael Foucher"
+image: /assets/posts/medallion-k/og-medallion-demand-paradox.png
+imageAlt: "Quote card: 'New Yorkers took far more rides than the medallion system had ever carried, and medallion owners were wiped out anyway.' The demand paradox, from LSRX's The Uberization of Software, by Michael Foucher"
 author: Michael Foucher
 tags: [ai, careers, product-management]
 ---
