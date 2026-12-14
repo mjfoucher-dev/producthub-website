@@ -12,3 +12,4 @@ free: true
 rsvpOpens: 2026-12-07
 speakers:
   - { name: Tristan Douville, title: "Product Manager, Pivott.io" }
+  - { name: Gustavo Garcia, title: "Senior Product Manager, Shift.com" }

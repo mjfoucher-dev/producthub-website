@@ -102,7 +102,7 @@ It's also why one of our values is [everyone in the room when it ships](/#what-w
 
 ## Three questions for the room
 
-We'll bring these to our next gathering — [Before & After AI, January 14](/events/before-after-ai-2027):
+We'll bring these to our next gathering — [Before & After AI, January 14](/events/before-after-ai-2027), with before-and-after stories from Tristan Douville (Pivott.io) and Gustavo Garcia (Shift):
 
 1. Is AI on your team single-player or multiplayer today? What's one thing your AI knows that the rest of your team doesn't?
 2. If you put an AI teammate in your team's Slack tomorrow, what would its job be, and what should it never do without asking?
