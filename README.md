@@ -91,6 +91,13 @@ Slack's free plan has no API to invite by email, which is why approval emails a 
 | Resend (resend.com) | Free account. Domain `producthub.info` verified (region us-east-1) through GoDaddy auto-configure. Records live only on `resend._domainkey`, `send` and `rsend`; receiving is off, so the root MX records (ImprovMX forwarding) are untouched. API key `producthub-website-vercel`, full access. |
 | Vercel → producthub-website → Environment Variables (Production) | `SLACK_WEBHOOK_URL`, `SLACK_SIGNING_SECRET` (Slack app → Basic Information → App Credentials → **Signing Secret**, not the Client Secret), `SLACK_INVITE_LINK` (Slack → Invite people → Copy invite link, set to never expire), `RESEND_API_KEY`. Redeploy after changing any of them. |
 
+### Monitoring
+
+- `.github/workflows/healthcheck.yml` runs `scripts/healthcheck.mjs` every hour. It checks the homepage, `api/join` (its `?check` and that a blank submission is rejected with 400, not a crash), `api/slack-action` and `api/auth?check`. It never posts to Slack.
+- On failure it opens a GitHub issue labelled `site-down` (GitHub emails the repo owner) and, if the repo secret `RESEND_API_KEY` is set, emails michael@producthub.info. It alerts once per outage and closes the issue when checks pass again. Run it by hand from the Actions tab (**Site health check → Run workflow**).
+- If a real join request can't reach Slack, `api/join.js` emails the person's details to michael@producthub.info (via `RESEND_API_KEY` in Vercel) so nobody is lost.
+- Any new file in `api/` must be an ES module (`export async function POST(request)`), because `package.json` has `"type": "module"`. A CommonJS `module.exports` crashes on load; that broke the join form from Nov 25 to Dec 18, 2026.
+
 ### If the buttons stop working
 
 - Open `https://producthub.info/api/slack-action` in a browser. It shows whether each setting is present (true/false, never the values), whether the signing secret looks right, and Resend's domain status (should be `verified`).
