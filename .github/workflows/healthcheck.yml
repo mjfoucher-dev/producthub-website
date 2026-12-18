@@ -1,0 +1,58 @@
+# Every hour, check that producthub.info and its server functions (Slack join form, Approve/Decline
+# buttons, editor sign-in) work. See scripts/healthcheck.mjs.
+# On failure it opens a GitHub issue labelled "site-down" (GitHub emails the repo owner) and, if the
+# RESEND_API_KEY repo secret is set, emails michael@producthub.info. While the issue stays open it
+# doesn't email again. When the checks pass, it closes the issue.
+name: Site health check
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency: healthcheck
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run checks (retry once after 2 minutes)
+        id: run
+        run: |
+          node scripts/healthcheck.mjs --report && exit 0
+          sleep 120
+          node scripts/healthcheck.mjs --report && exit 0
+          echo "failed=true" >> "$GITHUB_OUTPUT"
+      - name: Open issue and email on failure
+        if: steps.run.outputs.failed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          open=$(gh issue list --label site-down --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then echo "Issue #$open already open; not alerting again."; exit 1; fi
+          gh label create site-down --color d73a4a --description "Raised by the hourly health check" 2>/dev/null || true
+          body="$(printf 'The hourly health check of producthub.info failed:\n\n%s\n\nRun log: %s\n\nThis issue closes itself once the checks pass again.' "$(cat healthcheck-report.md)" "$RUN_URL")"
+          gh issue create --label site-down --title "Site health check failing" --body "$body"
+          if [ -n "$RESEND_API_KEY" ]; then
+            jq -n --arg text "$body" '{from:"ProductHub website <hello@producthub.info>", to:["michael@producthub.info"], subject:"producthub.info health check failing", text:$text}' \
+              | curl -sS --fail-with-body https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d @-
+          fi
+          exit 1
+      - name: Close issue when healthy
+        if: steps.run.outputs.failed != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in $(gh issue list --label site-down --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Health check passing again."
+          done
