@@ -6,20 +6,23 @@
 const clip = (v, n) => String(v || "").trim().slice(0, n);
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-module.exports = async (req, res) => {
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const b = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-  if (b.company) return res.status(200).json({ ok: true }); // honeypot: quietly drop bots
+const json = (body, status = 200) => Response.json(body, { status });
+
+export async function POST(request) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
+  if (!b || typeof b !== "object") return json({ error: "Invalid request." }, 400);
+  if (b.company) return json({ ok: true }); // honeypot: quietly drop bots
 
   const name = clip(b.name, 120), email = clip(b.email, 200), work = clip(b.work, 1000);
   const linkedin = clip(b.linkedin, 300), heard = clip(b.heard, 300);
   if (!name || !work || !/^[^\s@<>|]+@[^\s@<>|]+\.[^\s@<>|]+$/.test(email)) {
-    return res.status(400).json({ error: "Name, a valid email and what you work on are required." });
+    return json({ error: "Name, a valid email and what you work on are required." }, 400);
   }
-  if (linkedin && !/^https?:\/\//i.test(linkedin)) return res.status(400).json({ error: "LinkedIn must be a link." });
+  if (linkedin && !/^https?:\/\//i.test(linkedin)) return json({ error: "LinkedIn must be a link." }, 400);
 
   const hook = process.env.SLACK_WEBHOOK_URL;
-  if (!hook) return res.status(500).json({ error: "Slack webhook is not configured." });
+  if (!hook) return json({ error: "Slack webhook is not configured." }, 500);
 
   const details = [
     `*New Slack join request*`,
@@ -44,7 +47,12 @@ module.exports = async (req, res) => {
     ]
   };
 
-  const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) });
-  if (!r.ok) return res.status(502).json({ error: "Could not reach Slack." });
-  return res.status(200).json({ ok: true });
-};
+  try {
+    const r = await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(message) });
+    if (!r.ok) throw new Error(`Slack responded ${r.status}`);
+  } catch (e) {
+    console.error("join: Slack webhook failed", e);
+    return json({ error: "Could not reach Slack." }, 502);
+  }
+  return json({ ok: true });
+}
