@@ -449,7 +449,7 @@ section { scroll-margin-top: 80px; }
 </footer>
 
 <div class="consent" id="consent" role="region" aria-label="Analytics choice" hidden>
-  <p>We use Mixpanel to count visits and see which parts of this site help people find us. It never receives your name or email. You can turn it off for this browser.</p>
+  <p>We use Mixpanel and Google Analytics to count visits and see which parts of this site help people find us. They never receive your name or email. You can turn them off for this browser.</p>
   <div class="actions">
     <button type="button" class="btn btn-coral" data-consent="granted">Keep on</button>
     <button type="button" class="btn btn-ghost" data-consent="denied">Turn off</button>
@@ -472,15 +472,17 @@ const NEWSLETTER = {
   mailchimpFormAction: "",  // the full form action URL from Mailchimp's embedded form
   substackUrl: ""           // e.g. "https://producthub.substack.com"
 };
-/* ANALYTICS: Mixpanel project tokens (Mixpanel > Settings > Project Settings).
-   These are public IDs, not secrets. producthub.info uses mixpanelToken;
-   Vercel preview links and localhost use mixpanelDevToken. Leave a token
-   blank to turn tracking off there. Nothing loads until a visitor clicks Allow. */
+/* ANALYTICS: Mixpanel project tokens (Mixpanel > Settings > Project Settings) and the
+   Google tag. These are public IDs, not secrets. producthub.info uses mixpanelToken;
+   Vercel preview links and localhost use mixpanelDevToken. Leave a value blank to
+   turn that tool off there. Tracking is on by default; a visitor can turn it off
+   for this browser. */
 const ANALYTICS = {
   mixpanelToken: "ab62d2882553687de47708bc12681ec0", // "ProductHub" project
   mixpanelDevToken: "38480eb3158ce8431e6d0835c7abc89c", // "ProductHub Dev" project
   region: "US",             // Mixpanel data region; the /ph rewrites in vercel.json send to the US servers
-  sessionReplayPercent: 0   // 0 = Session Replay off; e.g. 25 records a quarter of visits
+  sessionReplayPercent: 0,  // 0 = Session Replay off; e.g. 25 records a quarter of visits
+  gaId: "G-DCMF43XVC1" // Google tag: a GA4 measurement ID (G-…) or a GTM container ID (GTM-…); loads on producthub.info only
 };
 /* ======================================================================== */
 
@@ -494,6 +496,33 @@ const analytics = (function () {
   let queue = null, ready = false;
   const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
   const save = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+
+  /* Google tag (GA4 or GTM container), on by default with the same Turn off switch. */
+  const ga = ANALYTICS.gaId && PROD_HOSTS.includes(location.hostname) ? ANALYTICS.gaId : "";
+  const gaIsGtm = ga.startsWith("GTM-");
+  let gaAdded = false;
+  function gaLoad() {
+    if (!ga || gaAdded || read() === "denied") return;
+    gaAdded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    gtag("consent", "default", { ad_storage: "granted", analytics_storage: "granted", ad_user_data: "granted", ad_personalization: "granted" });
+    if (gaIsGtm) {
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    } else {
+      gtag("js", new Date());
+      gtag("config", ga);
+    }
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/" + (gaIsGtm ? "gtm.js?id=" : "gtag/js?id=") + ga;
+    document.head.appendChild(s);
+  }
+  function gaConsent(v) {
+    if (!gaAdded) return;
+    const on = v === "granted";
+    gtag("consent", "update", { ad_storage: on ? "granted" : "denied", analytics_storage: on ? "granted" : "denied", ad_user_data: on ? "granted" : "denied", ad_personalization: on ? "granted" : "denied" });
+  }
 
   let scriptAdded = false;
   function start() {
@@ -524,14 +553,15 @@ const analytics = (function () {
     s.src = "/ph/lib.js";
     s.onload = start;
     document.head.appendChild(s);
+    gaLoad();
   }
   function choose(v) {
     save(v);
     bar.hidden = true;
-    if (v === "granted") load();
-    else { if (ready) window.mixpanel.opt_out_tracking(); ready = false; queue = null; }
+    if (v === "granted") { load(); gaConsent("granted"); }
+    else { gaConsent("denied"); if (ready) window.mixpanel.opt_out_tracking(); ready = false; queue = null; }
   }
-  if (token) {
+  if (token || ga) {
     bar.querySelectorAll("[data-consent]").forEach(b => b.addEventListener("click", () => choose(b.dataset.consent)));
     if (settings) settings.addEventListener("click", () => { bar.hidden = false; bar.querySelector("[data-consent]").focus(); });
     const c = read();

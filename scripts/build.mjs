@@ -374,7 +374,7 @@ function footer() {
 </footer>
 
 <div class="consent" id="consent" role="region" aria-label="Analytics choice" hidden>
-  <p>We use Mixpanel to count visits and see which parts of this site help people find us. It never receives your name or email. You can turn it off for this browser.</p>
+  <p>We use Mixpanel and Google Analytics to count visits and see which parts of this site help people find us. They never receive your name or email. You can turn them off for this browser.</p>
   <div class="actions">
     <button type="button" class="btn btn-coral" data-consent="granted">Keep on</button>
     <button type="button" class="btn btn-ghost" data-consent="denied">Turn off</button>
