@@ -7,7 +7,6 @@ image: /assets/posts/the-team-that-gave-up-on-roadmaps/og-articulating-what-to-b
 imageAlt: "Quote card: 'Most of the work it takes to build software is no longer the coding; rather, it is articulating what should be built.' Boris Cherny, borischerny.com, commentary by Michael Foucher"
 author: Michael Foucher
 tags: [ai, product-management]
-draft: true
 ---
 
 *This is my commentary on someone else's article. All of the ideas and quotes below belong to [Boris Cherny](https://borischerny.com/), from his December 2026 post ["We are entering the software singularity"](https://borischerny.com/ai/2026/12/21/software-singularity.html). Please go read the whole thing there first.*
