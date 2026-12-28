@@ -14,7 +14,11 @@ draft: true
 
 The word "singularity" in a headline would normally be enough to make me close the tab. I'm glad I didn't, because partway through this essay there's a quiet admission that matters more to product people than the headline does. The team behind one of the best-known AI products has stopped making long-term roadmaps.
 
-Boris Cherny created Claude Code at Anthropic, and before that he wrote O'Reilly's *Programming TypeScript*. His essay is a short history of how software gets made, from machine code to high-level languages to prompting. At each step, he says, there was less friction between what a person wants and a machine doing it. His claim is that we've now reached a turning point:
+Boris Cherny created Claude Code at Anthropic, and before that he wrote O'Reilly's *Programming TypeScript*. His essay is a short history of how software gets made, from machine code to high-level languages to prompting. At each step, he says, there was less friction between what a person wants and a machine doing it.
+
+![Dot chart of characters needed per program, on a log scale, for programming languages from 1948 to today. Machine code and assembly sit in the thousands, most high-level languages in the hundreds, and prompting near one hundred](/assets/posts/the-team-that-gave-up-on-roadmaps/characters-per-program.jpg "How much you have to write to get a working program, by the year each language arrived. From “We are entering the software singularity” by Boris Cherny, December 2026.")
+
+His claim is that we've now reached a turning point:
 
 > We are entering the software singularity: the point at which software becomes faster to build than to plan.
 >
@@ -30,9 +34,9 @@ When Cherny started the Claude Code team, they did what most of us do. They wrot
 >
 > — Boris Cherny, [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html)
 
-It would be easy to turn that into a hot take: roadmaps are dead. I don't think that's what he's describing. The team still sets a goal. They still agree on a shared approach. Then they leave it to "individuals and sub-teams to decide how to get there."
+It would be easy to turn that into a hot take: roadmaps are dead. I don't think that's what he's describing. The team still sets a goal. They still agree on a shared approach. Then they leave it to "individuals and sub-teams to decide how to get there." The effort that used to go into the long plan now goes into getting better at iterating, and at working out what to build next.
 
-A goal, an approach, and trust in the people doing the work sounds to me like what a good roadmap was supposed to be all along. What they dropped is the list of features with dates beside them. That list always had a short shelf life. When building was slow, we could go months without noticing.
+A goal, an approach, and trust in the people doing the work sounds to me like what a good roadmap was supposed to be all along. What they dropped, as I read it, is the list of features with dates beside them. That list always had a short shelf life. When building was slow, we could go months without noticing.
 
 ## The work moved, and it moved toward us
 
@@ -46,7 +50,11 @@ He spells out what he means by articulating: the product problem, the high-level
 
 This idea keeps coming up in these posts. Benedict Evans put it as [the code wasn't the hard part](/blog/ai-questions-for-product-people). Sherif Mansour at Atlassian said throughput isn't the problem, [direction is](/blog/direct-the-ship). Now an engineer who says he hasn't written a line by hand in over a year is saying much the same thing from inside the machine.
 
-I'd be careful about hearing that as good news for product managers only. Cherny isn't saying the PM does the articulating and everyone else waits. On his team, the people closest to the work make those calls. If you're a PM whose value is holding the list, this is an uncomfortable essay. If your value is helping a team understand the problem well enough to decide without you, it's an encouraging one.
+He also points out how many more people can now take part. By his count, about 1,200 people could write software in 1955, and 47 million could in 2025. With prompting it could be nearly anyone.
+
+![Illustration comparing people who can write software: a speck for 1,200 people using machine code and assembly in 1955, a small moon for 47 million using high-level languages in 2025, and a giant sun for 8.3 billion who could potentially use prompting](/assets/posts/the-team-that-gave-up-on-roadmaps/people-who-can-write-software.jpg "Note the word “potentially” under the biggest number. From “We are entering the software singularity” by Boris Cherny, December 2026.")
+
+If anyone can make software, knowing what's worth making counts for more. I'd be careful about hearing that as good news for product managers only. Cherny isn't saying the PM does the articulating and everyone else waits. On his team, the people closest to the work make those calls. If you're a PM whose value is holding the list, this is an uncomfortable essay. If your value is helping a team understand the problem well enough to decide without you, it's an encouraging one.
 
 ## What didn't get faster
 
@@ -56,7 +64,7 @@ The most useful part for the rest of us is his list of exceptions. Some large in
 >
 > — Boris Cherny, [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html)
 
-He puts most of that slowness down to coordination: with non-engineering functions, with other teams and organizations, and with a company's own processes. It's also still a lot of human effort, he says, to steer the model toward correct code and a system that hangs together.
+He puts most of that slowness down to coordination: with non-engineering functions, with other teams and organizations, and with a company's own processes. He also admits it can still take a lot of human effort to steer the model toward correct code, coherent systems and "usable products," and says it's something he struggles with himself.
 
 So the parts that didn't speed up are the ones that involve other people. Legal still has to read it. Support still has to learn it. Customers still have to change a habit. Those are the parts that belong on a plan, because someone outside your team needs to know what's coming and when.
 
@@ -78,7 +86,7 @@ This is where I'd push back a little. "Faster to build than to plan" treats plan
 
 The evidence is also thinner than the claims. Cherny says one product engineer at Anthropic now produces what 10 to 100 did a couple of years ago, and he links to a company filing for it. The essay doesn't explain what's being counted. He says shipped defects have fallen substantially. [The post he links to](https://claude.dev/blog/solving-code-review-at-anthropic/) does have a real number in it: from June to September, the share of merged changes to Claude Code that had to be reverted fell by more than 40 percent, while the volume more than doubled. That's a good sign. It tells you the changes held up. It doesn't tell you whether customers needed them.
 
-To be fair to him, he isn't claiming otherwise. This is an essay about the cost of making software. What the software is worth is the part he leaves open.
+To be fair to him, this is an essay about the cost of making software, and he's open about what's still hard. What the software is worth to the people using it is the part he mostly leaves to us.
 
 ## What I'm taking from this for ProductHub Victoria
 
@@ -108,6 +116,6 @@ We'll bring these to our next gathering — [Before & After AI, January 14](/eve
 - Anthropic's [write-up of the bug that made Claude forgetful](https://www.anthropic.com/engineering/april-23-postmortem).
 - Boris Cherny's [blog](https://borischerny.com/).
 
-All ideas and quotes belong to Boris Cherny, and to Anthropic where I've linked to its posts. ProductHub Victoria isn't affiliated with either of them.
+All ideas, quotes and diagrams belong to Boris Cherny, and to Anthropic where I've linked to its posts. ProductHub Victoria isn't affiliated with either of them.
 
 If you want to argue about any of this in person, [join the Slack](/#slack) or [subscribe to the newsletter](/newsletter).
