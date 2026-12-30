@@ -1,13 +1,12 @@
 ---
 title: "Nobody's impressed anymore: Armin Ronacher's Endings and Beginnings, read by product people"
 type: blog
-date: 2026-12-29
+date: 2026-12-30
 description: "Armin Ronacher, who created Flask, built more software this year than ever and found that hardly any of it impresses people. What that means for product people in Victoria deciding what's worth making."
 image: /assets/posts/nobodys-impressed-anymore/og-very-little-impressive.png
 imageAlt: "Quote card: 'When it takes you a weekend to build an impressive 3D game, then there is very little impressive about it.' Armin Ronacher, lucumr.pocoo.org, commentary by Michael Foucher"
 author: Michael Foucher
 tags: [ai, product-management]
-draft: true
 ---
 
 *This is my commentary on someone else's article. All of the ideas and quotes below belong to [Armin Ronacher](https://lucumr.pocoo.org/about), from his December 2026 post ["Endings and Beginnings"](https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/). Please go read the whole thing there first.*
